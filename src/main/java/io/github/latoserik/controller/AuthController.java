@@ -14,10 +14,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -52,6 +49,15 @@ public class AuthController {
 
         Map<String, String> body = new HashMap<>();
         body.put("accessToken", tokens.getAccessToken());
+        return ResponseEntity.ok(body);
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<Map<String, String>> refresh(@CookieValue("refreshToken") String refreshToken) {
+        String newAccessToken = authService.refreshAccessToken(refreshToken);
+
+        Map<String, String> body = new HashMap<>();
+        body.put("accessToken", newAccessToken);
         return ResponseEntity.ok(body);
     }
 }
