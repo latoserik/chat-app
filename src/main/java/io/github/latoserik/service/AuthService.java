@@ -29,4 +29,13 @@ public class AuthService {
 
         return new TokenPair(accessToken, refreshToken);
     }
+    public String refreshAccessToken(String refreshToken) {
+        String username = jwtService.extractUsername(refreshToken);
+
+        if (username == null || !jwtService.isTokenValid(refreshToken, username)) {
+            throw new InvalidCredentialsException();
+        }
+
+        return jwtService.generateAccessToken(username);
+    }
 }
