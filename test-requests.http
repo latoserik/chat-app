@@ -5,3 +5,22 @@ Content-Type: application/json
   "username": "toldi",
   "password": "asdddD1122!"
 }
+
+###
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+"username": "erik",
+"password": "Teszt123!"
+}
+
+###
+
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "erik",
+  "password": "123!"
+}
